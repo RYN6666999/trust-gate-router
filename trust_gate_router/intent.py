@@ -71,6 +71,7 @@ class IntentContract:
     pass_criteria: FieldValue = field(default_factory=lambda: FieldValue([], "guess", ""))
     forbidden: FieldValue = field(default_factory=lambda: FieldValue([], "fact", "default"))
     reversible: bool = True
+    cost_bearing: bool = False
     blast_radius: str = "low"
     files_touched: int = 1
     is_spec_or_cross_repo: bool = False
@@ -216,10 +217,12 @@ def should_compile_intent(
     contract: IntentContract,
     terms: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Objective 4-condition triage gate (zero fuzzy 'big task' wording)."""
+    """Objective 5-condition triage gate (zero fuzzy 'big task' wording)."""
     reasons: list[str] = []
     if not contract.reversible or contract.blast_radius == "high":
         reasons.append("irreversible_or_high_blast")
+    if contract.cost_bearing:
+        reasons.append("cost_bearing_or_quota_spend")
     if contract.files_touched >= 2 or contract.is_spec_or_cross_repo:
         reasons.append("multi_file_or_spec_boundary")
     if contract.anchors or contract.is_visual_or_media:

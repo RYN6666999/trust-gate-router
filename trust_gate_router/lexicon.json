@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "updated_at": "2026-12-29",
   "description": "人類語言辭海（空白量尺表）：機械化分流 NLP 後設模式（Meta Model）與艾瑞克森語境（Ericksonian），不含個人品味實例（個人品味由 HABITS.md 與 habit/* 維護）。",
   "terms": {
@@ -171,6 +171,32 @@
         "scan_first_hierarchy": "0.3s scan for time + location + red/yellow exceptions; details secondary"
       },
       "fallback_if_no_ui": "由 AI 用真實資料產出 2–3 組方向拉開的極端對照原型（例：單欄大字卡片流 vs 高密度雙欄表），讓使用者二選一點菜"
+    },
+    "最優化": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["最佳", "最划算", "CP值最高", "最好用", "optimal", "best"],
+      "exclude_compounds": ["最佳實踐", "最佳化演算法", "最佳化求解", "best effort", "best practice", "best practices"],
+      "meaning": "比較級刪減（Comparative Deletion）：未指明對哪一個目標軸最優、硬上限在哪裡，以及衝突時願意犧牲哪一軸",
+      "required_slots": [
+        {"slot": "primary_axis", "label": "唯一主目標", "ask": "這次最優先要保哪一軸（省錢／速度／畫質／省事／穩定）？"},
+        {"slot": "hard_cap", "label": "硬上限門檻", "ask": "預算、耗時或資源的絕對上限是多少？"},
+        {"slot": "sacrificable", "label": "可犧牲項", "ask": "當目標衝突時，哪一軸可以先放寬或捨棄？"}
+      ]
+    },
+    "都做": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["都做都做", "全做", "全都要", "一起處理", "all of them"],
+      "exclude_compounds": ["全部完成", "全部通過", "全都通過"],
+      "meaning": "混裝批次授權（Batch Risk Split）：一句話同時授權多項任務時，未區分可逆零成本項與涉付費／不可逆／外部權限項",
+      "required_slots": [
+        {"slot": "safe_auto_items", "label": "可逆零成本項", "ask": "哪些屬於本機可逆且 0 扣費的項目，可直接一次做完？"},
+        {"slot": "gated_items", "label": "涉付費／不可逆項", "ask": "哪些會產生真實扣費、外部開機或不可逆變更，需自動降級為 --dry-run 或單獨拍板？"},
+        {"slot": "execution_order", "label": "拆包執行順序", "ask": "是否先落完所有安全項，再把付費／高風險項獨立列出確認？"}
+      ]
     }
   }
 }

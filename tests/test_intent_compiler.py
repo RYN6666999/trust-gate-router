@@ -77,6 +77,26 @@ def test_triage_triggers_on_objective_four_conditions():
     assert "visual_or_multimodal_output" in should_compile_intent(visual)["reasons"]
     assert visual.roundtrip_metric is not None
 
+    paid_gpu = IntentContract(
+        goal=FieldValue("rent RTX 5090 pod for 5-min batch render", source="user"),
+        pass_criteria=FieldValue(["mp4 >= 10KiB", "pod stopped"], source="fact"),
+        reversible=True,
+        blast_radius="low",
+        files_touched=1,
+        cost_bearing=True,
+    )
+    triage_paid = should_compile_intent(paid_gpu)
+    assert triage_paid["trigger"] is True
+    assert "cost_bearing_or_quota_spend" in triage_paid["reasons"]
+
+
+def test_v22_optimal_and_batch_split_terms_caught_without_false_positives():
+    hits_opt = scan_text("幫我更新一下最優化的管線工作流配置")
+    assert any(h["term"] == "最優化" for h in hits_opt)
+    hits_batch = scan_text("都做都做")
+    assert any(h["term"] == "都做" for h in hits_batch)
+    assert scan_text("請依最佳實踐與 best practice 執行，全部通過即可") == []
+
 
 def test_guess_provenance_blocks_dispatch():
     contract = IntentContract(
