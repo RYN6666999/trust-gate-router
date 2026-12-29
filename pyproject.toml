@@ -4,14 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trust-gate-router"
-version = "0.1.0"
-description = "Route AI tasks to verification gates using reversibility, Laplace-smoothed win rate, and a consecutive-failure circuit breaker."
+version = "0.2.0"
+description = "Bind NLP Meta Model x Ericksonian Intent Compiler with Trust Gate Router (reversibility, Laplace win rate, and consecutive-failure circuit breaker)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+
+[project.scripts]
+trust-gate-lint = "trust_gate_router.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
 [tool.setuptools.packages.find]
 include = ["trust_gate_router*"]
+
+[tool.setuptools.package-data]
+trust_gate_router = ["lexicon.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

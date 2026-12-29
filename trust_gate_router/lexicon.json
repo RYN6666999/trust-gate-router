@@ -1,0 +1,154 @@
+{
+  "version": "2.0.0",
+  "updated_at": "2026-12-29",
+  "description": "人類語言辭海（空白量尺表）：機械化分流 NLP 後設模式（Meta Model）與艾瑞克森語境（Ericksonian），不含個人品味實例（個人品味由 HABITS.md 與 habit/* 維護）。",
+  "terms": {
+    "合理": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["合適", "適當", "正常", "reasonable", "proper"],
+      "exclude_compounds": ["正常啟動", "正常回傳", "正常運作", "不正常"],
+      "meaning": "人類憑經驗覺得不過分，但刪減了上下界與比較基準",
+      "required_slots": [
+        {"slot": "bounds", "label": "上下邊界", "ask": "最低／最高可以到多少？"},
+        {"slot": "baseline", "label": "比照基準", "ask": "拿什麼當尺在量（舊紀錄／預算／競品）？"},
+        {"slot": "tradeoff", "label": "衝突取捨", "ask": "兩邊衝突時先保哪一個？"},
+        {"slot": "fallback", "label": "越界退路", "ask": "超過邊界要停機、降級、還是問人？"}
+      ]
+    },
+    "穩定": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["可靠", "別掛", "stable", "reliable"],
+      "exclude_compounds": ["不穩定"],
+      "meaning": "把動態可靠性名詞化，刪減了容許失敗率與觀察窗",
+      "required_slots": [
+        {"slot": "error_rate", "label": "容許失敗率", "ask": "最多容許幾 % 失敗？"},
+        {"slot": "window", "label": "觀察時間窗", "ask": "連續觀察多久不出錯才算穩定？"},
+        {"slot": "recovery", "label": "復原條件", "ask": "失敗後要自動重試幾次、多久告警？"}
+      ]
+    },
+    "快": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["盡快", "低延遲", "fast", "low latency"],
+      "exclude_compounds": ["快取", "快照", "快轉", "快速鍵", "快樂", "快遞", "快門"],
+      "meaning": "刪減了延遲上限與逾時處置",
+      "required_slots": [
+        {"slot": "max_latency", "label": "上限時間", "ask": "可接受的最慢完成時間（ms / s）是多少？"},
+        {"slot": "baseline", "label": "目前速度", "ask": "現在實際耗時多少？"},
+        {"slot": "timeout_action", "label": "逾時退路", "ask": "超時後要回報錯誤還是回傳草稿？"}
+      ]
+    },
+    "安全": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["保險", "防出事", "safe", "secure"],
+      "exclude_compounds": ["安全閘門", "安全模式", "平行安全", "類型安全", "安全帽"],
+      "meaning": "未指明威脅對象與不可逆影響範圍",
+      "required_slots": [
+        {"slot": "threat_model", "label": "防禦目標", "ask": "具體要防哪一種錯誤或威脅？"},
+        {"slot": "blast_radius", "label": "影響範圍", "ask": "最壞情況會影響什麼（檔案／金鑰／線上服務）？"},
+        {"slot": "forbidden", "label": "絕對禁止", "ask": "哪些動作絕對禁止執行？"}
+      ]
+    },
+    "簡單": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["極簡", "輕量", "simple", "minimal"],
+      "exclude_compounds": ["簡單來說", "簡單說明"],
+      "meaning": "未明確列出必留核心與直接砍除清單",
+      "required_slots": [
+        {"slot": "must_keep", "label": "必留核心", "ask": "哪 1–3 個核心功能絕對不能砍？"},
+        {"slot": "must_cut", "label": "直接砍除", "ask": "哪些東西這次明確不做？"},
+        {"slot": "max_steps", "label": "複雜度上限", "ask": "最多允許幾個步驟或依賴？"}
+      ]
+    },
+    "差不多": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["大概", "左右", "roughly", "approx"],
+      "exclude_compounds": ["左右對齊", "左右兩側", "左右邊", "左右滑動", "左右鍵"],
+      "meaning": "刪減了允許誤差範圍與捨入方向",
+      "required_slots": [
+        {"slot": "tolerance", "label": "允許誤差", "ask": "最多能差多少（±數值或 ±%）？"},
+        {"slot": "round_mode", "label": "取捨方向", "ask": "超出時寧願偏高還是偏低？"}
+      ]
+    },
+    "盡量": {
+      "mode": "meta_model",
+      "zone": "hard_spec",
+      "interaction": "discrete_tags",
+      "aliases": ["視情況", "有空", "try to", "best effort"],
+      "exclude_compounds": [],
+      "meaning": "刪減了預設分支與明確切換條件",
+      "required_slots": [
+        {"slot": "default_branch", "label": "預設路徑", "ask": "平常情況預設走哪條路？"},
+        {"slot": "switch_condition", "label": "切換條件", "ask": "具體滿足什麼條件時才改走另一條？"}
+      ]
+    },
+    "有質感": {
+      "mode": "ericksonian",
+      "zone": "subjective_taste",
+      "interaction": "discrete_tags",
+      "aliases": ["漂亮", "可愛", "高級感", "順眼", "好看", "premium", "aesthetic"],
+      "exclude_compounds": [],
+      "meaning": "艾瑞克森式感官詞：禁逼假數字，改查 HABITS.md 或收集正反 Few-Shot 錨點",
+      "required_slots": [
+        {"slot": "positive_few_shot", "label": "正例錨點", "ask": "請引用 HABITS.md 條號或給 1–2 個「就是這種感覺」的正例"},
+        {"slot": "negative_few_shot", "label": "反例地雷", "ask": "請給至少 1 個「絕對不要長這樣」的反面例子"},
+        {"slot": "deconstruct_why", "label": "拆解特徵", "ask": "正例最對味的 1–2 個具體細節是什麼（留白／配色／語氣／節奏）？"}
+      ],
+      "fallback_if_no_ui": "由 AI 產出 2–3 組差距拉開的極端草稿，讓使用者二選一點菜／槍斃現場生成 Few-Shot"
+    },
+    "個人價值觀": {
+      "mode": "ericksonian",
+      "zone": "subjective_taste",
+      "interaction": "discrete_tags",
+      "aliases": ["我的品味", "原則", "靈魂", "價值觀", "values"],
+      "exclude_compounds": [],
+      "meaning": "高階抽象詞：直接對齊個人尺寸卡（HABITS.md）的硬紅線與衝突排序",
+      "required_slots": [
+        {"slot": "hard_vetoes", "label": "一票否決紅線", "ask": "哪些事情不管得分多高都直接判 0 分？"},
+        {"slot": "weight_order", "label": "衝突排序", "ask": "條件打架時誰排前面（例：真實 > 可維護 > 速度）？"},
+        {"slot": "habit_refs", "label": "個人尺寸卡引用", "ask": "是否有既有的 HABITS.md / habit/* 條目可直接沿用？"}
+      ]
+    },
+    "整體神韻": {
+      "mode": "ericksonian",
+      "zone": "subjective_taste",
+      "interaction": "coupled_tuning",
+      "aliases": ["神韻", "味道", "感覺對了", "氛圍感", "vibe"],
+      "exclude_compounds": [],
+      "meaning": "多維連續耦合體感詞（不限 UI）：需靠參考圖逆向驗收或互動調參模板鎖定快照",
+      "required_slots": [
+        {"slot": "positive_few_shot", "label": "正例錨點", "ask": "哪些核准樣本或參考圖代表你要的感覺？"},
+        {"slot": "negative_few_shot", "label": "反例地雷", "ask": "哪些槍斃樣本絕對不能出現？"},
+        {"slot": "structural_invariants", "label": "共通硬特徵", "ask": "正例全都有、反例都沒有的可量測細節是什麼？"},
+        {"slot": "tuning_snapshot", "label": "互動調參快照", "ask": "透過互動調參模板鎖定多維耦合參數快照 v_t"}
+      ],
+      "fallback_if_no_ui": "純文字通道降級為產出 2–3 組差距拉開的極端樣本，讓使用者二選一點菜"
+    },
+    "學習": {
+      "mode": "ericksonian",
+      "zone": "closed_loop_process",
+      "interaction": "coupled_tuning",
+      "aliases": ["學會", "越用越懂", "自我進化", "調教", "learning"],
+      "exclude_compounds": ["機器學習", "深度學習", "強化學習", "遷移學習"],
+      "meaning": "閉環調參過程：需透過互動調參快照、歷史召回對比、盲審裁判與收斂門檻落地",
+      "required_slots": [
+        {"slot": "tuning_snapshot", "label": "互動調參快照 v_t", "ask": "透過互動調參模板鎖定一組當前參數快照"},
+        {"slot": "recall_anchor", "label": "歷史召回錨點 v_{t-1}", "ask": "下次遇到同類需求時，自動拉出上次核准的參數對照"},
+        {"slot": "human_delta_vote", "label": "人類判斷與位移", "ask": "記錄「沿用／偏左／偏右／槍斃」的明確回饋"},
+        {"slot": "convergence_gate", "label": "收斂門檻", "ask": "連續幾次無脈絡盲審通過才標記為已收斂？"}
+      ],
+      "fallback_if_no_ui": "純文字通道降級為產出 2–3 組極端樣本二選一並記錄勝負原因"
+    }
+  }
+}
