@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "updated_at": "2026-12-29",
   "description": "人類語言辭海（空白量尺表）：機械化分流 NLP 後設模式（Meta Model）與艾瑞克森語境（Ericksonian），不含個人品味實例（個人品味由 HABITS.md 與 habit/* 維護）。",
   "terms": {
@@ -149,6 +149,28 @@
         {"slot": "convergence_gate", "label": "收斂門檻", "ask": "連續幾次無脈絡盲審通過才標記為已收斂？"}
       ],
       "fallback_if_no_ui": "純文字通道降級為產出 2–3 組極端樣本二選一並記錄勝負原因"
+    },
+    "好閱讀": {
+      "mode": "ericksonian",
+      "zone": "hybrid_spec_taste",
+      "interaction": "coupled_tuning",
+      "aliases": ["不好閱讀", "好讀", "難讀", "不好看懂", "太亂", "看不清楚", "readable", "readability"],
+      "exclude_compounds": [],
+      "meaning": "複合模糊詞（橫跨硬資訊結構、一屏吞吐密度與視覺體感）：對應載具環境、一屏區塊上限、3 秒核心查詢、反例地雷與點擊層級上限",
+      "required_slots": [
+        {"slot": "device_context", "label": "載具與光線環境", "ask": "主要在什麼裝置與環境看（手機直向戶外白天／晚上、電腦、或列印）？"},
+        {"slot": "viewport_chunk_cap", "label": "一屏吞吐密度上限", "ask": "第一眼一屏最多允許同時塞幾個完整資訊區塊（手機直向實證甜蜜區 1.0–1.8 塊、單欄限流）？"},
+        {"slot": "primary_scan_task", "label": "3 秒核心查詢任務", "ask": "打開畫面後，3 秒內最常想先找到哪個答案？"},
+        {"slot": "hard_vetoes", "label": "反例一票否決地雷", "ask": "現況最受不了的 1–3 個具體地雷是什麼（例：黑底反光、字太小、層級太多）？"},
+        {"slot": "max_clicks_to_info", "label": "層級與操作上限", "ask": "看到目標資訊最多允許點幾下？哪些資訊必須零點擊展開？"}
+      ],
+      "quantified_defaults": {
+        "mobile_viewport_chunks": "1.0-1.8 chunks/screen (no dual text columns below 480px)",
+        "cjk_measure": "14-20 chars/line, body >= 16px, line-height >= 1.6",
+        "outdoor_contrast": "light surface + dark ink (>= 10:1)",
+        "scan_first_hierarchy": "0.3s scan for time + location + red/yellow exceptions; details secondary"
+      },
+      "fallback_if_no_ui": "由 AI 用真實資料產出 2–3 組方向拉開的極端對照原型（例：單欄大字卡片流 vs 高密度雙欄表），讓使用者二選一點菜"
     }
   }
 }
