@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trust-gate-router"
+version = "0.1.0"
+description = "Route AI tasks to verification gates using reversibility, Laplace-smoothed win rate, and a consecutive-failure circuit breaker."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["trust_gate_router*"]
